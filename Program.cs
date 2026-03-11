@@ -18,20 +18,12 @@ public class Program
                 frekvens[tal] = 1;
         }
 
-        // Hitta talet med högst frekvens, lägst tal vid lika
-        int resultat = arr[0];
-        int maxAntal = 0;
-
-        foreach (var par in frekvens)
-        {
-            if (par.Value > maxAntal || (par.Value == maxAntal && par.Key < resultat))
-            {
-                resultat = par.Key;
-                maxAntal = par.Value;
-            }
-        }
-
-        return resultat;
+        // Hitta talet med högst frekvens, lägst tal vid lika (LINQ)
+        return frekvens
+            .OrderByDescending(x => x.Value)
+            .ThenBy(x => x.Key)
+            .First()
+            .Key;
     }
 
     public static void Main()
